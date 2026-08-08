@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Main Street AI — AI receptionists for local businesses">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0b0f" />
+      <stop offset="1" stop-color="#1c1c24" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e8c988" />
+      <stop offset="0.55" stop-color="#c08a2d" />
+      <stop offset="1" stop-color="#8a5f16" />
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0" r="0.9">
+      <stop offset="0" stop-color="#c08a2d" stop-opacity="0.25" />
+      <stop offset="1" stop-color="#c08a2d" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect width="1200" height="630" fill="url(#glow)" />
+  <rect x="86" y="96" width="120" height="120" rx="30" fill="#c08a2d" />
+  <path d="M116 174v-46h26l14 24 14-24h26v46h-24v-24l-16 24h-4l-16-24v24h-20Z" fill="#0b0b0f" />
+  <text x="250" y="146" font-family="Georgia, serif" font-size="34" fill="#f7f4ef" font-weight="bold">Main Street AI</text>
+  <text x="250" y="186" font-family="Arial, sans-serif" font-size="24" fill="#e8c988" letter-spacing="2">AI RECEPTIONISTS FOR LOCAL BUSINESSES</text>
+  <rect x="250" y="210" width="120" height="4" rx="2" fill="url(#gold)" />
+  <text x="86" y="470" font-family="Arial, sans-serif" font-size="46" fill="#f7f4ef" font-weight="bold">Every customer, answered</text>
+  <text x="86" y="530" font-family="Arial, sans-serif" font-size="46" fill="url(#gold)" font-weight="bold">even at 2 a.m.</text>
+</svg>

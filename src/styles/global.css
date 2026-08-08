@@ -1,0 +1,319 @@
+@import 'tailwindcss';
+@import './animations.css';
+
+/* Animated gradient-border angle — drives premium card borders on hover. */
+@property --border-angle {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Menlo', monospace;
+
+  /* Ink — warm near-black, the premium dark surface */
+  --color-ink-950: #0b0b0f;
+  --color-ink-900: #14141a;
+  --color-ink-800: #1c1c24;
+  --color-ink-700: #26262f;
+  --color-ink-600: #33333d;
+  --color-ink-500: #4a4a55;
+  --color-ink-400: #6b6b76;
+
+  /* Paper — warm off-white, the local-business surface */
+  --color-paper-50: #f7f4ef;
+  --color-paper-100: #f0ece4;
+  --color-paper-200: #e5dfd4;
+  --color-paper-300: #d6cfc0;
+
+  /* Signal — the gold accent, used with restraint */
+  --color-signal-300: #e8c988;
+  --color-signal-400: #dda95a;
+  --color-signal-500: #c08a2d;
+  --color-signal-600: #a9771f;
+  --color-signal-700: #8a5f16;
+
+  /* Status */
+  --color-danger-500: #b3261e;
+  --color-danger-600: #8f1d16;
+  --color-success-500: #1f7a4d;
+  --color-success-600: #16603b;
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-fade-in: fade-in 0.2s ease-out;
+  --animate-fade-out: fade-out 0.15s ease-in;
+  --animate-aurora: aurora 16s ease-in-out infinite;
+  --animate-aurora-slow: aurora 22s ease-in-out infinite;
+  --animate-aurora-slower: aurora 30s ease-in-out infinite;
+  --animate-gradient-x: gradient-x 6s ease-in-out infinite;
+  --animate-border-spin: border-spin 6s linear infinite;
+  --animate-shine: shine 2.8s ease-in-out infinite;
+  --animate-fade-down: fade-down 0.5s ease-out both;
+  --animate-spin-slow: spin 14s linear infinite;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade-down {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Slow morphing aurora for hero + CTA backgrounds. */
+  @keyframes aurora {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    25% {
+      transform: translate3d(40px, -30px, 0) scale(1.08);
+    }
+    50% {
+      transform: translate3d(-30px, 20px, 0) scale(0.94);
+    }
+    75% {
+      transform: translate3d(20px, 30px, 0) scale(1.05);
+    }
+  }
+
+  /* Slow horizontal drift for wide gradient strips. */
+  @keyframes gradient-x {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  /* Rotates --border-angle used by the conic premium border. */
+  @keyframes border-spin {
+    to {
+      --border-angle: 360deg;
+    }
+  }
+
+  /* Single shine sweep across a surface (buttons, badges). */
+  @keyframes shine {
+    from {
+      transform: translateX(-160%) skewX(-18deg);
+    }
+    to {
+      transform: translateX(260%) skewX(-18deg);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper-50);
+    color: var(--color-ink-950);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-signal-500) 30%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal-500);
+    outline-offset: 2px;
+  }
+
+  /* Slim, quiet scrollbar that matches the palette. */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: color-mix(in oklab, var(--color-ink-500) 45%, transparent);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklab, var(--color-signal-500) 60%, transparent);
+    background-clip: content-box;
+  }
+
+  /* Anchor targets clear the fixed navbar (Lenis still applies its own offset). */
+  section[id],
+  div[id] {
+    scroll-margin-top: 88px;
+  }
+}
+
+@layer utilities {
+  /* Gold gradient text — used sparingly on key numbers and words. */
+  .text-gradient-gold {
+    background: linear-gradient(
+      135deg,
+      var(--color-signal-300) 0%,
+      var(--color-signal-500) 55%,
+      var(--color-signal-700) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Faint blueprint grid that fades toward the edges. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 30%, transparent 75%);
+  }
+
+  /* Horizontal fade mask for marquees and wide strips. */
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  }
+
+  /* Card that reveals a conic gradient border on hover. */
+  .premium-card {
+    position: relative;
+    border: 1px solid transparent;
+    background:
+      linear-gradient(var(--premium-card-bg, #ffffff), var(--premium-card-bg, #ffffff)) padding-box,
+      conic-gradient(
+          from var(--border-angle, 0deg),
+          transparent 0%,
+          transparent 40%,
+          var(--color-signal-500) 50%,
+          transparent 60%,
+          transparent 100%
+        )
+        border-box;
+    transition:
+      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.4s ease;
+  }
+  .premium-card:hover {
+    --border-angle: 360deg;
+    animation: border-spin 5s linear infinite;
+  }
+
+  /* Animated sheen layered over a surface (buttons, logo mark). */
+  .shine-overlay {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+  .shine-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 50%;
+    background: linear-gradient(
+      105deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.35) 50%,
+      transparent 70%
+    );
+    transform: translateX(-160%) skewX(-18deg);
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .group\/btn:hover .shine-overlay::after,
+  .group:hover .shine-overlay::after {
+    transform: translateX(260%) skewX(-18deg);
+  }
+
+  /* Interactive radial highlight that follows the pointer (set via --mx/--my). */
+  .card-spotlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(192 138 45 / 0.12),
+      transparent 65%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+  .card-spotlight:hover::before {
+    opacity: 1;
+  }
+  .card-spotlight-dark::before {
+    background: radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(232 201 136 / 0.14),
+      transparent 65%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
